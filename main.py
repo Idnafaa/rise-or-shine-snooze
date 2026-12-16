@@ -23,7 +23,7 @@ def run() -> None:
     text = excuse()
     # Gate: exactly one line, 120 characters at most.
     assert 1 <= len(text) <= 120, len(text)
-    assert "\n" not in text
+    assert "\n" not in text and text.strip() == text
     folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, "entry.txt")
